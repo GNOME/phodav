@@ -3,100 +3,165 @@
 # This file is distributed under the same license as the phodav package.
 # Enrico Nicoletto <hiko@duck.com>, 2014, 2015, 2021, 2022.
 # Rafael Fontenelle <rafaelff@gnome.org>, 2016, 2017.
+# Juliano de Souza Camargo <julianosc@pm.me>, 2026.
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: phodav master\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/phodav/issues\n"
-"POT-Creation-Date: 2022-07-24 04:47+0000\n"
-"PO-Revision-Date: 2022-09-07 21:32-0300\n"
-"Last-Translator: Enrico Nicoletto <hiko@duck.com>\n"
-"Language-Team: Brazilian Portuguese <gnome-pt_br-list@gnome.org>\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/phodav/-/issues/\n"
+"POT-Creation-Date: 2026-10-22 10:25+0000\n"
+"PO-Revision-Date: 2026-11-30 10:28-0300\n"
+"Last-Translator: Juliano de Souza Camargo <julianosc@pm.me>\n"
+"Language-Team: Brazilian Portuguese <https://br.gnome.org/traducao/>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Poedit 3.0.1\n"
+"X-Generator: Gtranslator 51.0\n"
 "X-Project-Style: gnome\n"
 
-#: bin/chezdav.c:120
+#: bin/chezdav.c:142
+msgid "--tls-cert contains no private key, pass it with --tls-key\n"
+msgstr ""
+"--tls-cert não contém nenhuma chave privada, compartilhe-a com --tls-key\n"
+
+#: bin/chezdav.c:179
 msgid "Print program version"
 msgstr "Exibe a versão do programa"
 
-#: bin/chezdav.c:121
+#: bin/chezdav.c:180
 msgid "Be verbose"
 msgstr "Detalhado"
 
-#: bin/chezdav.c:122
+#: bin/chezdav.c:181
+msgid "Unix socket to listen on"
+msgstr "Socket Unix para varrer"
+
+#: bin/chezdav.c:182
 msgid "Port to listen to"
 msgstr "Escuta a porta"
 
-#: bin/chezdav.c:123
+#: bin/chezdav.c:183
 msgid "Listen on loopback only"
 msgstr "Ouve no loopback apenas"
 
-#: bin/chezdav.c:124
+#: bin/chezdav.c:184
 msgid "Listen on all interfaces"
 msgstr "Ouve em todas interfaces"
 
-#: bin/chezdav.c:125
+#: bin/chezdav.c:185
 msgid "Path to export"
 msgstr "Caminho a exportar"
 
-#: bin/chezdav.c:126
+#: bin/chezdav.c:186
 msgid "Path to htdigest file"
 msgstr "Caminho para o arquivo htdigest"
 
-#: bin/chezdav.c:127
+#: bin/chezdav.c:187
 msgid "DIGEST realm"
 msgstr "Domínio DIGEST"
 
-#: bin/chezdav.c:128
+#: bin/chezdav.c:188
 msgid "Read-only access"
 msgstr "Acesso para somente leitura"
 
-#: bin/chezdav.c:130
+#: bin/chezdav.c:189
+msgid "Refuse uploads over SIZE bytes (0 for no limit)"
+msgstr "Recuse uploads maiores que TAMANHO bytes (0 para nenhum limite)"
+
+#: bin/chezdav.c:189
+msgid "SIZE"
+msgstr "TAMANHO"
+
+#: bin/chezdav.c:190
+msgid ""
+"Serve HTTPS, with the TLS certificate in CERT (which must include the "
+"private key, unless --tls-key is given)"
+msgstr ""
+"Servir HTTPS, com certificado TLS no CERTIFICADO (que deve incluir a chave "
+"privada, a não ser que --tls-key seja dado)"
+
+#: bin/chezdav.c:190
+msgid "CERT"
+msgstr "CERTIFICADO"
+
+#: bin/chezdav.c:191
+msgid "Path to the TLS private key, when it is not in the certificate file"
+msgstr ""
+"Caminho para a chave TLS privada, quando ela não está incluída no arquivo de "
+"certificado"
+
+#: bin/chezdav.c:191
+msgid "KEY"
+msgstr "CHAVE"
+
+#: bin/chezdav.c:193
 msgid "Skip mDNS service announcement"
 msgstr "Ignorar o anúncio do serviço mDNS"
 
-#: bin/chezdav.c:142
+#: bin/chezdav.c:205
 msgid "- simple WebDAV server"
 msgstr "- servidor WebDAV simples"
 
-#: bin/chezdav.c:143
+#: bin/chezdav.c:206
 #, c-format
 msgid "Report bugs to <%s>"
 msgstr "Informe erros para <%s>"
 
-#: bin/chezdav.c:150
+#: bin/chezdav.c:212
 #, c-format
 msgid "Option parsing failed: %s\n"
 msgstr "Análise da opção falhou: %s\n"
 
-#: bin/chezdav.c:154
+#: bin/chezdav.c:219
 #, c-format
 msgid "Unsupported extra arguments: %s ...\n"
 msgstr "Argumentos extras sem suporte: %s ...\n"
 
-#: bin/chezdav.c:163
+#: bin/chezdav.c:228
+msgid "--socket and --local are mutually exclusive\n"
+msgstr "--socket e --local são mutualmente exclusivos\n"
+
+#: bin/chezdav.c:230
+msgid "--socket and --public are mutually exclusive\n"
+msgstr "--socket e --public são mutualmente exclusivos\n"
+
+#: bin/chezdav.c:232
+msgid "--socket and --port are mutually exclusive\n"
+msgstr "--socket e --port são mutualmente exclusivos\n"
+
+#: bin/chezdav.c:234
 msgid "--local and --public are mutually exclusive\n"
 msgstr "--local e --public são mutualmente exclusivos\n"
 
-#: bin/chezdav.c:189
+#: bin/chezdav.c:237
+msgid "--max-upload must not be negative\n"
+msgstr "--max-upload não deve ser negativo\n"
+
+#: bin/chezdav.c:240
+msgid "--tls-key requires --tls-cert\n"
+msgstr "--tls-key requer --tls-cert\n"
+
+#: bin/chezdav.c:280
+#, c-format
+msgid "Failed to load the certificate: %s\n"
+msgstr "Falhou ao carregar o certificado: %s\n"
+
+#: bin/chezdav.c:308
 #, c-format
 msgid "Failed to open htdigest: %s\n"
 msgstr "Falha ao abrir htdigest: %s\n"
 
-#: bin/chezdav.c:204
+#: bin/chezdav.c:322
 #, c-format
 msgid "mDNS failed: %s\n"
 msgstr "mDNS falhou: %s\n"
 
-#: bin/chezdav.c:215
-msgid "Internal error, should not happen\n"
-msgstr "Erro interno, não deveria aconecer\n"
-
-#: bin/chezdav.c:218
+#: bin/chezdav.c:345
 #, c-format
 msgid "Listen failed: %s\n"
 msgstr "Escuta falhou: %s\n"
+
+#~ msgid "Internal error, should not happen\n"
+#~ msgstr "Erro interno, não deveria aconecer\n"
