@@ -80,6 +80,10 @@ test('test-output-queue', output_queue_test)
 # for the virtio port (mkfifo is not available on Windows)
 if host_machine.system() != 'windows'
   webdavd_env = ['SPICE_WEBDAVD=' + spice_webdavd.full_path()]
+  if conf.has('WITH_AVAHI')
+    # spice-webdavd exits when there is no avahi daemon to announce to
+    webdavd_env += 'SPICE_WEBDAVD_TEST_NO_MDNS=1'
+  endif
   test('test-spice-webdavd',
        executable('test-spice-webdavd',
                   sources : 'spice-webdavd.c',
