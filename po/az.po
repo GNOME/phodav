@@ -1,0 +1,157 @@
+# Azerbaijani translation for phodav.
+# Copyright (C) 2026 phodav's COPYRIGHT HOLDER
+# This file is distributed under the same license as the phodav package.
+# Ramal Rahimov <jhonaluman@gmail.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: phodav master\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/phodav/-/issues/\n"
+"POT-Creation-Date: 2026-10-22 10:25+0000\n"
+"PO-Revision-Date: 2026-12-26 04:00+0300\n"
+"Last-Translator: Ramal Rahimov <jhonaluman@gmail.com>\n"
+"Language-Team: Azerbaijan Linux Community <https://azelinux.com>\n"
+"Language: az\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: bin/chezdav.c:142
+msgid "--tls-cert contains no private key, pass it with --tls-key\n"
+msgstr "--tls-cert faylında gizli açar yoxdur, onu --tls-key ilə ötürün\n"
+
+#: bin/chezdav.c:179
+msgid "Print program version"
+msgstr "Proqram versiyasını göstər"
+
+#: bin/chezdav.c:180
+msgid "Be verbose"
+msgstr "Ətraflı məlumat ver"
+
+#: bin/chezdav.c:181
+msgid "Unix socket to listen on"
+msgstr "Dinləniləcək Unix soketi"
+
+#: bin/chezdav.c:182
+msgid "Port to listen to"
+msgstr "Dinləniləcək port"
+
+#: bin/chezdav.c:183
+msgid "Listen on loopback only"
+msgstr "Yalnız loopback interfeysini dinlə"
+
+#: bin/chezdav.c:184
+msgid "Listen on all interfaces"
+msgstr "Bütün interfeysləri dinlə"
+
+#: bin/chezdav.c:185
+msgid "Path to export"
+msgstr "İxrac ediləcək yol"
+
+#: bin/chezdav.c:186
+msgid "Path to htdigest file"
+msgstr "htdigest faylının yolu"
+
+#: bin/chezdav.c:187
+msgid "DIGEST realm"
+msgstr "DIGEST əhatə dairəsi"
+
+#: bin/chezdav.c:188
+msgid "Read-only access"
+msgstr "Yalnız oxumaq üçün giriş"
+
+#: bin/chezdav.c:189
+msgid "Refuse uploads over SIZE bytes (0 for no limit)"
+msgstr "ÖLÇÜ baytdan böyük yükləmələri rədd et (0 — məhdudiyyət yoxdur)"
+
+#: bin/chezdav.c:189
+msgid "SIZE"
+msgstr "ÖLÇÜ"
+
+#: bin/chezdav.c:190
+msgid ""
+"Serve HTTPS, with the TLS certificate in CERT (which must include the "
+"private key, unless --tls-key is given)"
+msgstr ""
+"SERT faylındakı TLS sertifikatı ilə HTTPS xidməti göstər (--tls-key "
+"verilməyibsə, faylda gizli açar da olmalıdır)"
+
+#: bin/chezdav.c:190
+msgid "CERT"
+msgstr "SERT"
+
+#: bin/chezdav.c:191
+msgid "Path to the TLS private key, when it is not in the certificate file"
+msgstr "Sertifikat faylında olmadıqda, TLS gizli açarının yolu"
+
+#: bin/chezdav.c:191
+msgid "KEY"
+msgstr "AÇAR"
+
+#: bin/chezdav.c:193
+msgid "Skip mDNS service announcement"
+msgstr "mDNS xidmət elanını ötür"
+
+#: bin/chezdav.c:205
+msgid "- simple WebDAV server"
+msgstr "- sadə WebDAV serveri"
+
+#: bin/chezdav.c:206
+#, c-format
+msgid "Report bugs to <%s>"
+msgstr "Xətaları <%s> ünvanına bildirin"
+
+#: bin/chezdav.c:212
+#, c-format
+msgid "Option parsing failed: %s\n"
+msgstr "Seçimləri təhlil etmək mümkün olmadı: %s\n"
+
+#: bin/chezdav.c:219
+#, c-format
+msgid "Unsupported extra arguments: %s ...\n"
+msgstr "Dəstəklənməyən əlavə arqumentlər: %s …\n"
+
+#: bin/chezdav.c:228
+msgid "--socket and --local are mutually exclusive\n"
+msgstr "--socket və --local birlikdə istifadə edilə bilməz\n"
+
+#: bin/chezdav.c:230
+msgid "--socket and --public are mutually exclusive\n"
+msgstr "--socket və --public birlikdə istifadə edilə bilməz\n"
+
+#: bin/chezdav.c:232
+msgid "--socket and --port are mutually exclusive\n"
+msgstr "--socket və --port birlikdə istifadə edilə bilməz\n"
+
+#: bin/chezdav.c:234
+msgid "--local and --public are mutually exclusive\n"
+msgstr "--local və --public birlikdə istifadə edilə bilməz\n"
+
+#: bin/chezdav.c:237
+msgid "--max-upload must not be negative\n"
+msgstr "--max-upload mənfi olmamalıdır\n"
+
+#: bin/chezdav.c:240
+msgid "--tls-key requires --tls-cert\n"
+msgstr "--tls-key üçün --tls-cert tələb olunur\n"
+
+#: bin/chezdav.c:280
+#, c-format
+msgid "Failed to load the certificate: %s\n"
+msgstr "Sertifikatı yükləmək mümkün olmadı: %s\n"
+
+#: bin/chezdav.c:308
+#, c-format
+msgid "Failed to open htdigest: %s\n"
+msgstr "htdigest faylını açmaq mümkün olmadı: %s\n"
+
+#: bin/chezdav.c:322
+#, c-format
+msgid "mDNS failed: %s\n"
+msgstr "mDNS xətası: %s\n"
+
+#: bin/chezdav.c:345
+#, c-format
+msgid "Listen failed: %s\n"
+msgstr "Dinləmək mümkün olmadı: %s\n"
