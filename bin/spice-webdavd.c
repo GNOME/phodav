@@ -227,6 +227,9 @@ main (gint argc, gchar *argv[])
 #ifdef G_OS_WIN32
   gboolean no_service = FALSE;
 #endif
+#ifdef WITH_AVAHI
+  gboolean no_mdns = FALSE;
+#endif
 
   GOptionEntry entries[] = {
     { "port", 'p', 0,
@@ -239,6 +242,11 @@ main (gint argc, gchar *argv[])
     { "no-service", 0, 0,
       G_OPTION_ARG_NONE, &no_service,
       "Don't start as a service", NULL },
+#endif
+#ifdef WITH_AVAHI
+    { "no-mdns", 0, 0,
+      G_OPTION_ARG_NONE, &no_mdns,
+      "Skip mDNS service announcement", NULL },
 #endif
     { NULL }
   };
@@ -294,7 +302,7 @@ main (gint argc, gchar *argv[])
   g_socket_service_start (socket_service);
 
 #ifdef WITH_AVAHI
-  if (!avahi_client_start ("Spice client folder", port, TRUE, FALSE, &error))
+  if (!no_mdns && !avahi_client_start ("Spice client folder", port, TRUE, FALSE, &error))
     {
       g_printerr ("%s\n", error->message);
       exit (1);

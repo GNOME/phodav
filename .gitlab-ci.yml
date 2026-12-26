@@ -73,10 +73,9 @@ build:
   before_script:
     - dnf install -y --nogpgcheck $DEPENDENCIES
   script:
-    # avahi needs a system bus, which is not available in the container,
-    # and the spice-webdavd of the dist test run refuses to start without
-    # the avahi daemon (see the test job)
-    - meson setup -Davahi=disabled build
+    # there is no avahi daemon in the container: the tests run chezdav and
+    # spice-webdavd with --no-mdns
+    - meson setup -Davahi=enabled build
     - meson dist -C build
     # export the dist tarball and its checksum for the release service
     # component, which uploads them on protected tag pipelines
@@ -246,8 +245,9 @@ test:
   stage: test
   needs: []
   script:
-    # avahi needs a system bus, which is not available in the container
-    - meson setup -Davahi=disabled -Ddocs=disabled -Dintrospection=disabled -Dlitmus=enabled build-test
+    # there is no avahi daemon in the container: the tests run chezdav and
+    # spice-webdavd with --no-mdns
+    - meson setup -Davahi=enabled -Ddocs=disabled -Dintrospection=disabled -Dlitmus=enabled build-test
     - meson test -C build-test --print-errorlogs
 
 sanitizers:
@@ -260,7 +260,7 @@ sanitizers:
   script:
     # the sanitizer runtimes are not pulled in by gcc on Fedora
     - dnf install -y --nogpgcheck libasan libubsan
-    - meson setup -Davahi=disabled -Ddocs=disabled -Dintrospection=disabled -Dlitmus=enabled -Db_sanitize=address,undefined build-sanitize
+    - meson setup -Davahi=enabled -Ddocs=disabled -Dintrospection=disabled -Dlitmus=enabled -Db_sanitize=address,undefined build-sanitize
     - meson test -C build-sanitize --print-errorlogs
 
 fuzzing:

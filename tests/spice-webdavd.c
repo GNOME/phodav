@@ -201,6 +201,8 @@ test_mux (void)
   daemon_ = g_subprocess_new (G_SUBPROCESS_FLAGS_NONE, &error, daemon,
                               "--port", port_str,
                               "--mux-path", pts_path,
+                              /* the mDNS announcement requires a running avahi daemon */
+                              g_getenv ("SPICE_WEBDAVD_TEST_NO_MDNS") ? "--no-mdns" : NULL,
                               NULL);
   g_assert_no_error (error);
 
@@ -325,6 +327,7 @@ test_mux_open_retry (void)
                              &error, daemon_path,
                              "--port", port_str,
                              "--mux-path", "/nonexistent-phodav-mux-path",
+                             g_getenv ("SPICE_WEBDAVD_TEST_NO_MDNS") ? "--no-mdns" : NULL,
                              NULL);
   g_assert_no_error (error);
 
