@@ -81,7 +81,7 @@ console_ctrl_handler (DWORD event)
 static gchar *
 get_realm (void)
 {
-  return g_strdup_printf ("%s\'s public share", g_get_user_name ());
+  return g_strconcat (g_get_user_name (), "\'s public share", NULL);
 }
 
 /* returns a table of user -> digest for the given realm */
@@ -158,10 +158,9 @@ main (gint argc, gchar *argv[])
   g_autofree gchar *socket = NULL;
   g_autoptr(GMainLoop) mainloop = NULL;
 
-  gint version = 0;
-
   /* the command line options, parsed in place by GOption: they are
    * plain locals of main(), which outlives the option context */
+  gboolean version = FALSE;
   gboolean verbose = FALSE;
   gboolean readonly = FALSE;
   gboolean local = FALSE;

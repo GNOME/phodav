@@ -107,11 +107,11 @@ static gchar *
 htdigest_line (const gchar *user, const gchar *realm, const gchar *password)
 {
   g_autoptr(GChecksum) checksum = g_checksum_new (G_CHECKSUM_MD5);
-  g_autofree gchar *entry = g_strdup_printf ("%s:%s:%s", user, realm, password);
+  g_autofree gchar *entry = g_strconcat (user, ":", realm, ":", password, NULL);
 
   g_checksum_update (checksum, (const guchar *) entry, -1);
 
-  return g_strdup_printf ("%s:%s:%s\n", user, realm, g_checksum_get_string (checksum));
+  return g_strconcat (user, ":", realm, ":", g_checksum_get_string (checksum), "\n", NULL);
 }
 
 static void
@@ -1019,10 +1019,7 @@ main (gint argc, gchar *argv[])
 
   for (guint i = 0; i < G_N_ELEMENTS (tests); i++)
     {
-      g_autofree gchar *test_path = g_strdup_printf ("/chezdav/%s-%s/%s%s",
-                                                     tests[i].username ? tests[i].username : "anonymous",
-                                                     tests[i].password ? tests[i].password : "",
-                                                     tests[i].method, tests[i].path);
+      g_autofree gchar *test_path = g_strconcat ("/chezdav/", tests[i].username ? tests[i].username : "anonymous", "-", tests[i].password ? tests[i].password : "", "/", tests[i].method, tests[i].path, NULL);
       g_test_add_data_func (test_path, &tests[i], test_chezdav);
     }
 

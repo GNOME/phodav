@@ -473,7 +473,7 @@ xattr_get_value (GFile *file, GFileInfo *info, const gchar *xattr)
   if (path)
     {
       /* the "xattr::" namespace lists user attributes only */
-      g_autofree gchar *name = g_strdup_printf ("user.%s", xattr + strlen ("xattr::"));
+      g_autofree gchar *name = g_strconcat ("user.", xattr + strlen ("xattr::"), NULL);
       gssize len = phodav_xattr_get (path, name, NULL, 0);
 
       if (len > 0)

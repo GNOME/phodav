@@ -22,7 +22,7 @@ new_token (void)
 {
   g_autofree gchar *uuid = g_uuid_string_random ();
 
-  return g_strdup_printf ("urn:uuid:%s", uuid);
+  return g_strconcat ("urn:uuid:", uuid, NULL);
 }
 
 static Path *
@@ -1159,8 +1159,7 @@ make_test_tree (void)
   g_assert_true (g_file_set_contents (nested, "inner", -1, &error));
   g_assert_no_error (error);
 
-  g_clear_pointer (&nested, g_free);
-  nested = g_build_filename (subdir, "subdir", NULL);
+  g_set_str_take (&nested, g_build_filename (subdir, "subdir", NULL));
   g_assert_cmpint (g_mkdir (nested, 0700), ==, 0);
 
 #ifdef G_OS_UNIX

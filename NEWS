@@ -84,7 +84,7 @@ spice-webdavd:
 
 Build, documentation and tests:
 
-- requires GLib >= 2.80 and meson >= 1.0
+- requires GLib >= 2.90 and meson >= 1.0
 - switch API documentation to gi-docgen, man page to scdoc
 - use SPDX license identifiers
 - clang-format and gobject-linter compliance, pre-commit hooks

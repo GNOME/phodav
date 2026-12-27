@@ -27,7 +27,7 @@ incdir = include_directories('.')
 compiler = meson.get_compiler('c')
 conf = configuration_data()
 
-glib_ver = '>= 2.80'
+glib_ver = '>= 2.90'
 
 deps = []
 if host_machine.system() == 'windows'
@@ -92,8 +92,8 @@ endif
 # the build. Keep the versions in sync with the dependency checks
 # above.
 add_project_arguments(
-  '-DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_80',
-  '-DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_80',
+  '-DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_90',
+  '-DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_90',
   '-DSOUP_VERSION_MIN_REQUIRED=SOUP_VERSION_3_2',
   '-DSOUP_VERSION_MAX_ALLOWED=SOUP_VERSION_3_2',
   language : 'c',

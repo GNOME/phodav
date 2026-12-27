@@ -532,7 +532,7 @@ xml_node_get_xattr_name (xmlNodePtr node, const gchar *prefix)
     return NULL;
 
   if (ns)
-    return g_strdup_printf ("%s%s#%s", prefix, ns, name);
+    return g_strconcat (prefix, ns, "#", name, NULL);
   else
-    return g_strdup_printf ("%s%s", prefix, name);
+    return g_strconcat (prefix, name, NULL);
 }
