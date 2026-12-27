@@ -1,98 +1,156 @@
 # Basque translation for phodav.
 # Copyright (C) 2019 phodav's COPYRIGHT HOLDER
 # This file is distributed under the same license as the phodav package.
-# Asier Sarasua Garmendia <asiersarasua@ni.eus>, 2019, 2022.
+# Asier Saratsua Garmendia <asiersarasua@ni.eus>, 2019, 2022, 2026.
 #
 msgid ""
 msgstr "Project-Id-Version: phodav master\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/phodav/issues\n"
-"POT-Creation-Date: 2022-05-07 13:22+0000\n"
-"PO-Revision-Date: 2022-06-19 10:00+0100\n"
-"Last-Translator: Asier Sarasua Garmendia <asiersarasua@ni.eus>\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/phodav/-/issues/\n"
+"POT-Creation-Date: 2026-10-22 10:25+0000\n"
+"PO-Revision-Date: 2026-12-27 10:00+0100\n"
+"Last-Translator: Asier Saratsua Garmendia <asiersarasua@ni.eus>\n"
 "Language-Team: Basque <librezale@librezale.eus>\n"
 "Language: eu\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: bin/chezdav.c:120
+#: bin/chezdav.c:142
+msgid "--tls-cert contains no private key, pass it with --tls-key\n"
+msgstr "--tls-cert aukerak ez du gako pribaturik, erabili --tls-key aukerarekin\n"
+
+#: bin/chezdav.c:179
 msgid "Print program version"
 msgstr "Erakutsi programaren bertsioa"
 
-#: bin/chezdav.c:121
+#: bin/chezdav.c:180
 msgid "Be verbose"
 msgstr "Eman xehetasunak"
 
-#: bin/chezdav.c:122
+#: bin/chezdav.c:181
+msgid "Unix socket to listen on"
+msgstr "Entzungo den Unix socket-a"
+
+#: bin/chezdav.c:182
 msgid "Port to listen to"
 msgstr "Entzungo den ataka"
 
-#: bin/chezdav.c:123
+#: bin/chezdav.c:183
 msgid "Listen on loopback only"
 msgstr "Entzun atzera-begiztan soilik"
 
-#: bin/chezdav.c:124
+#: bin/chezdav.c:184
 msgid "Listen on all interfaces"
 msgstr "Entzun interfaze guztietan"
 
-#: bin/chezdav.c:125
+#: bin/chezdav.c:185
 msgid "Path to export"
 msgstr "Esportaziorako bide-izena"
 
-#: bin/chezdav.c:126
+#: bin/chezdav.c:186
 msgid "Path to htdigest file"
 msgstr "htdigest fitxategiaren bide-izena"
 
-#: bin/chezdav.c:127
+#: bin/chezdav.c:187
 msgid "DIGEST realm"
 msgstr "DIGEST domeinua"
 
-#: bin/chezdav.c:128
+#: bin/chezdav.c:188
 msgid "Read-only access"
 msgstr "Irakurtzeko soilik den sarbidea"
 
-#: bin/chezdav.c:130
+#: bin/chezdav.c:189
+msgid "Refuse uploads over SIZE bytes (0 for no limit)"
+msgstr "Ukatu TAMAINA byte baino gehiago kargatzea (0 mugagabea izateko)"
+
+#: bin/chezdav.c:189
+msgid "SIZE"
+msgstr "TAMAINA"
+
+#: bin/chezdav.c:190
+msgid ""
+"Serve HTTPS, with the TLS certificate in CERT (which must include the "
+"private key, unless --tls-key is given)"
+msgstr "Zerbitzatu HTTPS, TLS ziurtagiria duela ZIURTen (gako pribatua ere erantsi behar da '--tls-key' ematen ez bada)"
+
+#: bin/chezdav.c:190
+msgid "CERT"
+msgstr "ZIURT"
+
+#: bin/chezdav.c:191
+msgid "Path to the TLS private key, when it is not in the certificate file"
+msgstr "TLS gako pribatuaren bide-izena, ziurtagiri-fitxategian ez dagoenean"
+
+#: bin/chezdav.c:191
+msgid "KEY"
+msgstr "GAKOA"
+
+#: bin/chezdav.c:193
 msgid "Skip mDNS service announcement"
 msgstr "Saltatu mDNS zerbitzu-iragarkia"
 
-#: bin/chezdav.c:142
+#: bin/chezdav.c:205
 msgid "- simple WebDAV server"
 msgstr "- WebDAV zerbitzari sinplea"
 
-#: bin/chezdav.c:143
+#: bin/chezdav.c:206
 #, c-format
 msgid "Report bugs to <%s>"
 msgstr "Bidali erroreei buruzko informazioa hona: <%s>"
 
-#: bin/chezdav.c:150
+#: bin/chezdav.c:212
 #, c-format
 msgid "Option parsing failed: %s\n"
-msgstr "Huts egin du aukera aztertzean: %s\n"
+msgstr "Aukera analizatzeak huts egin du: %s\n"
 
-#: bin/chezdav.c:154
+#: bin/chezdav.c:219
 #, c-format
 msgid "Unsupported extra arguments: %s ...\n"
 msgstr "Onartzen ez diren argumentu gehigarriak: %s …\n"
 
-#: bin/chezdav.c:163
-msgid "--local and --public are mutually exclusive\n"
-msgstr "--local and --public elkarrekiko esklusiboak dira\n"
+#: bin/chezdav.c:228
+msgid "--socket and --local are mutually exclusive\n"
+msgstr "--socket eta--local ezin dira elkarrekin erabili\n"
 
-#: bin/chezdav.c:189
+#: bin/chezdav.c:230
+msgid "--socket and --public are mutually exclusive\n"
+msgstr "--socket eta --public ezin dira elkarrekin erabili\n"
+
+#: bin/chezdav.c:232
+msgid "--socket and --port are mutually exclusive\n"
+msgstr "--socket eta --port ezin dira elkarrekin erabili\n"
+
+#: bin/chezdav.c:234
+msgid "--local and --public are mutually exclusive\n"
+msgstr "--local and --public ezin dira elkarrekin erabili\n"
+
+#: bin/chezdav.c:237
+msgid "--max-upload must not be negative\n"
+msgstr "--max-upload aukerak ez du negatiboa izan behar\n"
+
+#: bin/chezdav.c:240
+msgid "--tls-key requires --tls-cert\n"
+msgstr "--tls-key aukerak --tls-cert behar du\n"
+
+#: bin/chezdav.c:280
+#, c-format
+msgid "Failed to load the certificate: %s\n"
+msgstr "Ziurtagiria kargatzeak huts egin du: %s\n"
+
+#: bin/chezdav.c:308
 #, c-format
 msgid "Failed to open htdigest: %s\n"
-msgstr "Huts egin du htdigest irekitzeak: %s\n"
+msgstr "htdigest irekitzeak huts egin du: %s\n"
 
-#: bin/chezdav.c:205
+#: bin/chezdav.c:322
 #, c-format
 msgid "mDNS failed: %s\n"
 msgstr "mDNS-k huts egin du: %s\n"
 
-#: bin/chezdav.c:216
-msgid "Internal error, should not happen\n"
-msgstr "Barneko errorea, ez litzateke gertatu beharko\n"
-
-#: bin/chezdav.c:219
+#: bin/chezdav.c:345
 #, c-format
 msgid "Listen failed: %s\n"
 msgstr "Entzuteak huts egin du: %s\n"
+
+#~ msgid "Internal error, should not happen\n"
+#~ msgstr "Barneko errorea, ez litzateke gertatu beharko\n"
