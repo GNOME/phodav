@@ -84,6 +84,23 @@ test_remove_trailing (void)
 }
 
 static void
+test_set_str_take (void)
+{
+  g_autofree gchar *str = g_strdup ("old");
+
+  /* an equal replacement is freed and leaves the original in place */
+  g_assert_false (phodav_set_str_take (&str, g_strdup ("old")));
+  g_assert_cmpstr (str, ==, "old");
+
+  g_assert_true (phodav_set_str_take (&str, g_strdup ("new")));
+  g_assert_cmpstr (str, ==, "new");
+
+  g_assert_true (phodav_set_str_take (&str, NULL));
+  g_assert_null (str);
+  g_assert_false (phodav_set_str_take (&str, NULL));
+}
+
+static void
 test_path_has_dot_dot_segment (void)
 {
   const gchar *dot_dot[] = { "..", "/..", "/../a", "/a/../b", "/a/..", "a/..", "/a/../.." };
@@ -1159,7 +1176,7 @@ make_test_tree (void)
   g_assert_true (g_file_set_contents (nested, "inner", -1, &error));
   g_assert_no_error (error);
 
-  g_set_str_take (&nested, g_build_filename (subdir, "subdir", NULL));
+  phodav_set_str_take (&nested, g_build_filename (subdir, "subdir", NULL));
   g_assert_cmpint (g_mkdir (nested, 0700), ==, 0);
 
 #ifdef G_OS_UNIX
@@ -1850,6 +1867,7 @@ main (gint argc, gchar *argv[])
   g_test_set_nonfatal_assertions ();
 
   g_test_add_func ("/utils/remove-trailing", test_remove_trailing);
+  g_test_add_func ("/utils/set-str-take", test_set_str_take);
   g_test_add_func ("/utils/dot-dot-segment", test_path_has_dot_dot_segment);
   g_test_add_func ("/utils/path-is-safe", test_path_is_safe);
   g_test_add_func ("/utils/depth", test_depth);

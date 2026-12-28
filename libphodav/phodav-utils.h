@@ -11,6 +11,32 @@
 
 G_BEGIN_DECLS
 
+/* g_set_str_take() is only available since GLib 2.90. Keep the same
+ * ownership semantics on older versions. */
+static inline gboolean
+phodav_set_str_take (gchar **str_pointer,
+                     gchar *new_str)
+{
+#if defined(GLIB_VERSION_2_90) && GLIB_VERSION_MAX_ALLOWED >= GLIB_VERSION_2_90
+  return g_set_str_take (str_pointer, new_str);
+#else
+  if (*str_pointer == new_str)
+    return FALSE;
+
+  if (*str_pointer != NULL && new_str != NULL &&
+      g_str_equal (*str_pointer, new_str))
+    {
+      g_free (new_str);
+      return FALSE;
+    }
+
+  g_free (*str_pointer);
+  *str_pointer = new_str;
+
+  return TRUE;
+#endif
+}
+
 void remove_trailing (gchar *str, gchar c);
 gboolean path_has_dot_dot_segment (const gchar *path);
 

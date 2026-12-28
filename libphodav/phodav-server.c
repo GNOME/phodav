@@ -604,7 +604,7 @@ phodav_server_set_property (GObject *gobject,
         if (g_strcmp0 (canonical, self->base_path) == 0)
           break;
 
-        g_set_str_take (&self->base_path, g_steal_pointer (&canonical));
+        phodav_set_str_take (&self->base_path, g_steal_pointer (&canonical));
         update_root_handler (self);
       }
       break;

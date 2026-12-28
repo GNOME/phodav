@@ -270,7 +270,7 @@ lock_validate (PhodavRequest *req, GError **err)
       if (job->status != SOUP_STATUS_OK)
         return job->status;
 
-      g_set_str_take (&job->token, g_steal_pointer (&job->refreshed));
+      phodav_set_str_take (&job->token, g_steal_pointer (&job->refreshed));
       return SOUP_STATUS_OK;
     }
 

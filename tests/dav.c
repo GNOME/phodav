@@ -2009,7 +2009,11 @@ test_if_etag (DavFixture *f, gconstpointer user_data)
                     ==, SOUP_STATUS_PRECONDITION_FAILED);
 
   /* the matching etag satisfies the condition */
-  g_set_str_take (&if_header, g_strconcat ("([", etag, "])", NULL));
+  {
+    g_autofree gchar *new_if_header = g_strconcat ("([", etag, "])", NULL);
+
+    g_set_str (&if_header, new_if_header);
+  }
   g_assert_cmpuint (dav_status (f, SOUP_METHOD_DELETE, "/etag.txt", NULL,
                                 "If", if_header, NULL),
                     ==, SOUP_STATUS_NO_CONTENT);
