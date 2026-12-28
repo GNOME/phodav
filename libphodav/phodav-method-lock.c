@@ -200,7 +200,7 @@ lock_commit (PhodavRequest *req, GError **err)
     {
       if (!job->refresh)
         {
-          g_autofree gchar *ltoken = g_strdup_printf ("<%s>", job->token);
+          g_autofree gchar *ltoken = g_strconcat ("<", job->token, ">", NULL);
 
           /* the lock is committed: advertise its token */
           soup_message_headers_append (phodav_request_get_response_headers (job->req),
@@ -270,8 +270,7 @@ lock_validate (PhodavRequest *req, GError **err)
       if (job->status != SOUP_STATUS_OK)
         return job->status;
 
-      g_free (job->token);
-      job->token = g_steal_pointer (&job->refreshed);
+      phodav_set_str_take (&job->token, g_steal_pointer (&job->refreshed));
       return SOUP_STATUS_OK;
     }
 
@@ -314,7 +313,7 @@ lock_validate (PhodavRequest *req, GError **err)
            depth, scope, type, owner, timeout);
 
   uuid = g_uuid_string_random ();
-  token = g_strdup_printf ("urn:uuid:%s", uuid);
+  token = g_strconcat ("urn:uuid:", uuid, NULL);
 
   job->scope = scope;
   job->type = type;

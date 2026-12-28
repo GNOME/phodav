@@ -527,7 +527,7 @@ put_temp_open (GFile *file, GFile **temp_file, GFileOutputStream **output, GCanc
   for (i = 0; i < 8; i++)
     {
       g_autofree gchar *uuid = g_uuid_string_random ();
-      g_autofree gchar *name = g_strdup_printf (".phodav-%s.tmp", uuid);
+      g_autofree gchar *name = g_strconcat (".phodav-", uuid, ".tmp", NULL);
       g_autoptr(GFile) temp = g_file_get_child (parent, name);
       g_autoptr(GError) error = NULL;
       GFileOutputStream *s;

@@ -282,8 +282,7 @@ eval_if_tag (PathHandler *handler, IfState *state)
       return FALSE;
     }
 
-  g_free (state->path);
-  state->path = g_steal_pointer (&path);
+  phodav_set_str_take (&state->path, g_steal_pointer (&path));
 
   return eval_if_lists (handler, state);
 }

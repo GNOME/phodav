@@ -306,7 +306,7 @@ main (gint argc, gchar *argv[])
 
       if (g_file_get_contents (port_file, &contents, NULL, NULL) &&
           contents[0] != '\0')
-        server_uri = g_strdup_printf ("dav://127.0.0.1:%s/", g_strstrip (contents));
+        server_uri = g_strconcat ("dav://127.0.0.1:", g_strstrip (contents), "/", NULL);
       else
         g_usleep (100 * 1000);
     }

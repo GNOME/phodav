@@ -291,7 +291,7 @@ dav_fixture_setup_shared (DavFixture *f, gconstpointer user_data)
     soup_auth_domain_basic_set_auth_callback (auth, shared_auth_cb, NULL, NULL);
     soup_server_add_auth_domain (server, auth);
 
-    f->auth_header = g_strdup_printf ("Basic %s", credentials);
+    f->auth_header = g_strconcat ("Basic ", credentials, NULL);
   }
 
   f->phodav = g_object_new (PHODAV_TYPE_SERVER,
@@ -742,7 +742,7 @@ test_get_conditional (DavFixture *f, gconstpointer user_data)
   g_assert_cmpstr (soup_message_headers_get_one (soup_message_get_response_headers (msg), "Last-Modified"), ==, last_modified);
 
   /* the comparison is weak, and a list matches when any member does */
-  weak = g_strdup_printf ("W/%s", etag);
+  weak = g_strconcat ("W/", etag, NULL);
   list = g_strdup_printf ("\"not-the-etag\", %s", etag);
   g_assert_cmpuint (dav_status (f, SOUP_METHOD_GET, "/hello.txt", NULL,
                                 "If-None-Match", weak, NULL),
@@ -799,7 +799,7 @@ test_get_range (DavFixture *f, gconstpointer user_data)
   g_set_str (&etag, soup_message_headers_get_one (soup_message_get_response_headers (msg), "ETag"));
   g_assert_nonnull (etag);
   g_assert_cmpstr (soup_message_headers_get_one (soup_message_get_response_headers (msg), "Accept-Ranges"), ==, "bytes");
-  weak = g_strdup_printf ("W/%s", etag);
+  weak = g_strconcat ("W/", etag, NULL);
 
   /* a satisfiable range is answered with the slice and a
    * Content-Range of the whole representation, RFC 9110 14.2 */
@@ -1791,7 +1791,7 @@ static void
 test_lock (DavFixture *f, gconstpointer user_data)
 {
   g_autofree gchar *token = lock_resource (f, "/locked.txt", "Second-3600");
-  g_autofree gchar *if_header = g_strdup_printf ("(%s)", token);
+  g_autofree gchar *if_header = g_strconcat ("(", token, ")", NULL);
   g_autofree gchar *path = g_build_filename (f->dir, "locked.txt", NULL);
   g_autoptr(GBytes) body = NULL;
   g_autoptr(SoupMessage) msg = NULL;
@@ -1849,7 +1849,7 @@ static void
 test_delete_locked (DavFixture *f, gconstpointer user_data)
 {
   g_autofree gchar *token = lock_resource (f, "/delete-locked.txt", "Second-3600");
-  g_autofree gchar *if_header = g_strdup_printf ("(%s)", token);
+  g_autofree gchar *if_header = g_strconcat ("(", token, ")", NULL);
 
   /* DELETE requires the token of the lock it removes */
   g_assert_cmpuint (dav_status (f, SOUP_METHOD_DELETE, "/delete-locked.txt", NULL, NULL),
@@ -1926,7 +1926,7 @@ test_lock_depth_infinity (DavFixture *f, gconstpointer user_data)
     token = g_strdup (t);
   }
 
-  if_header = g_strdup_printf ("(%s)", token);
+  if_header = g_strconcat ("(", token, ")", NULL);
 
   /* children are covered by the lock */
   g_assert_cmpuint (dav_status (f, SOUP_METHOD_PUT, "/dir/inner.txt", "data", NULL),
@@ -1948,7 +1948,7 @@ static void
 test_lock_refresh (DavFixture *f, gconstpointer user_data)
 {
   g_autofree gchar *token = lock_resource (f, "/refresh.txt", "Second-60");
-  g_autofree gchar *if_header = g_strdup_printf ("(%s)", token);
+  g_autofree gchar *if_header = g_strconcat ("(", token, ")", NULL);
   g_autoptr(GBytes) body = NULL;
   g_autoptr(SoupMessage) msg = NULL;
   g_autofree gchar *content = NULL;
@@ -2009,8 +2009,11 @@ test_if_etag (DavFixture *f, gconstpointer user_data)
                     ==, SOUP_STATUS_PRECONDITION_FAILED);
 
   /* the matching etag satisfies the condition */
-  g_clear_pointer (&if_header, g_free);
-  if_header = g_strdup_printf ("([%s])", etag);
+  {
+    g_autofree gchar *new_if_header = g_strconcat ("([", etag, "])", NULL);
+
+    g_set_str (&if_header, new_if_header);
+  }
   g_assert_cmpuint (dav_status (f, SOUP_METHOD_DELETE, "/etag.txt", NULL,
                                 "If", if_header, NULL),
                     ==, SOUP_STATUS_NO_CONTENT);
@@ -2276,8 +2279,8 @@ test_locked_parent (DavFixture *f, gconstpointer user_data)
 {
   g_autofree gchar *token = lock_resource_full (f, "/dir/inner.txt", "Second-3600",
                                                 SOUP_STATUS_OK);
-  g_autofree gchar *if_header = g_strdup_printf ("(%s)", token);
-  g_autofree gchar *tagged = g_strdup_printf ("</dir/inner.txt> (%s)", token);
+  g_autofree gchar *if_header = g_strconcat ("(", token, ")", NULL);
+  g_autofree gchar *tagged = g_strconcat ("</dir/inner.txt> (", token, ")", NULL);
 
   /* modifications of the locked file are rejected without the token */
   g_assert_cmpuint (dav_status (f, SOUP_METHOD_PUT, "/dir/inner.txt", "data", NULL),
@@ -2323,8 +2326,8 @@ test_locked_destination (DavFixture *f, gconstpointer user_data)
 {
   g_autofree gchar *token = lock_resource_full (f, "/dir/inner.txt", "Second-3600",
                                                 SOUP_STATUS_OK);
-  g_autofree gchar *if_header = g_strdup_printf ("(%s)", token);
-  g_autofree gchar *tagged = g_strdup_printf ("</dir/inner.txt> (%s)", token);
+  g_autofree gchar *if_header = g_strconcat ("(", token, ")", NULL);
+  g_autofree gchar *tagged = g_strconcat ("</dir/inner.txt> (", token, ")", NULL);
   g_autofree gchar *dest = g_build_path ("/", f->base_uri, "dir", NULL);
 
   /* copying over the collection would delete its locked member: the
@@ -2350,9 +2353,8 @@ test_locked_destination (DavFixture *f, gconstpointer user_data)
   {
     g_autofree gchar *member_token =
       lock_resource_full (f, "/moving/member.txt", "Second-3600", SOUP_STATUS_OK);
-    g_autofree gchar *member_if = g_strdup_printf ("(%s)", member_token);
-    g_autofree gchar *member_tagged = g_strdup_printf ("</moving/member.txt> (%s)",
-                                                       member_token);
+    g_autofree gchar *member_if = g_strconcat ("(", member_token, ")", NULL);
+    g_autofree gchar *member_tagged = g_strconcat ("</moving/member.txt> (", member_token, ")", NULL);
     g_autofree gchar *move_dest = g_build_path ("/", f->base_uri, "moved", NULL);
     g_autofree gchar *copy_dest = g_build_path ("/", f->base_uri, "copied", NULL);
 
@@ -2674,7 +2676,7 @@ static void
 test_lock_expiry (DavFixture *f, gconstpointer user_data)
 {
   g_autofree gchar *token = lock_resource (f, "/expiring.txt", "Second-1");
-  g_autofree gchar *if_header = g_strdup_printf ("(%s)", token);
+  g_autofree gchar *if_header = g_strconcat ("(", token, ")", NULL);
 
   /* the lock is enforced while it has not expired */
   g_assert_cmpuint (dav_status (f, SOUP_METHOD_PUT, "/expiring.txt", "data", NULL),
@@ -2742,7 +2744,7 @@ static void
 test_lock_refresh_forms (DavFixture *f, gconstpointer user_data)
 {
   g_autofree gchar *token = lock_resource (f, "/refresh-forms.txt", "Second-60");
-  g_autofree gchar *tagged = g_strdup_printf ("</refresh-forms.txt> (%s)", token);
+  g_autofree gchar *tagged = g_strconcat ("</refresh-forms.txt> (", token, ")", NULL);
   g_autofree gchar *etag = NULL;
   g_autofree gchar *etag_if = NULL;
   g_autoptr(GBytes) body = NULL;
@@ -2763,7 +2765,7 @@ test_lock_refresh_forms (DavFixture *f, gconstpointer user_data)
   /* an If header matching the resource etag but carrying no lock
    * token does not identify a lock to refresh */
   etag = get_etag (f, "/refresh-forms.txt");
-  etag_if = g_strdup_printf ("([%s])", etag);
+  etag_if = g_strconcat ("([", etag, "])", NULL);
   g_assert_cmpuint (dav_status (f, "LOCK", "/refresh-forms.txt", NULL,
                                 "If", etag_if, NULL),
                     ==, SOUP_STATUS_BAD_REQUEST);
@@ -3238,8 +3240,7 @@ raw_http_status (DavFixture *f, const gchar *request_line)
   }
   g_assert_no_error (error);
 
-  request = g_strdup_printf ("%s HTTP/1.0\r\nHost: localhost\r\n\r\n",
-                             request_line);
+  request = g_strconcat (request_line, " HTTP/1.0\r\nHost: localhost\r\n\r\n", NULL);
   out = g_io_stream_get_output_stream (G_IO_STREAM (conn));
   g_assert_true (g_output_stream_write_all (out, request, strlen (request),
                                             NULL, NULL, &error));
@@ -3289,12 +3290,12 @@ test_request_path_validation (DavFixture *f, gconstpointer user_data)
   {
     g_autofree gchar *parent = g_path_get_dirname (f->dir);
     g_autofree gchar *base = g_path_get_basename (f->dir);
-    g_autofree gchar *secret_name = g_strdup_printf ("%s-secret.txt", base);
+    g_autofree gchar *secret_name = g_strconcat (base, "-secret.txt", NULL);
     g_autofree gchar *secret = g_build_filename (parent, secret_name, NULL);
-    g_autofree gchar *get = g_strdup_printf ("GET /../%s", secret_name);
-    g_autofree gchar *evil_name = g_strdup_printf ("%s-evil.txt", base);
+    g_autofree gchar *get = g_strconcat ("GET /../", secret_name, NULL);
+    g_autofree gchar *evil_name = g_strconcat (base, "-evil.txt", NULL);
     g_autofree gchar *evil = g_build_filename (parent, evil_name, NULL);
-    g_autofree gchar *put = g_strdup_printf ("PUT /../%s", evil_name);
+    g_autofree gchar *put = g_strconcat ("PUT /../", evil_name, NULL);
 
     g_assert_true (g_file_set_contents (secret, "secret", -1, NULL));
 
