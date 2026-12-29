@@ -1,7 +1,10 @@
 project(
   'phodav', 'c',
+  # Checkouts without tags, such as CI running on a fork, still need a
+  # numeric version for the Windows installer.
   version : run_command(
     'build-aux/git-version-gen',
+    '--fallback', '0.0.0',
     '@0@/.tarball-version'.format(meson.project_source_root()),
     check : true
   ).stdout().strip(),
