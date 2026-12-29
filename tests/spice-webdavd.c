@@ -100,9 +100,12 @@ static void
 mux_write_frame (gint64 id, const gchar *data, gsize size)
 {
   gchar header[FRAME_HEADER];
+  guint16 frame_size = size;
+
+  g_assert_cmpuint (size, <=, G_MAXUINT16);
 
   memcpy (header, &id, sizeof (gint64));
-  memcpy (header + sizeof (gint64), &size, sizeof (guint16));
+  memcpy (header + sizeof (gint64), &frame_size, sizeof (frame_size));
 
   mux_write (header, sizeof (header));
   mux_write (data, size);
