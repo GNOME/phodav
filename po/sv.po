@@ -7,9 +7,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: phodav master\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/phodav/issues/\n"
-"POT-Creation-Date: 2022-06-29 10:06+0000\n"
-"PO-Revision-Date: 2026-09-17 20:29+0200\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/phodav/-/issues/\n"
+"POT-Creation-Date: 2026-10-22 10:25+0000\n"
+"PO-Revision-Date: 2026-12-30 22:25+0100\n"
 "Last-Translator: Anders Jonsson <anders.jonsson@norsjovallen.se>\n"
 "Language-Team: Swedish <tp-sv@listor.tp-sv.se>\n"
 "Language: sv\n"
@@ -17,86 +17,148 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
-#: bin/chezdav.c:120
+#: bin/chezdav.c:142
+msgid "--tls-cert contains no private key, pass it with --tls-key\n"
+msgstr ""
+"--tls-cert innehåller ingen privat nyckel, skicka den med --tls-key\n"
+
+#: bin/chezdav.c:179
 msgid "Print program version"
 msgstr "Skriv ut version på programmet"
 
-#: bin/chezdav.c:121
+#: bin/chezdav.c:180
 msgid "Be verbose"
 msgstr "Var informativ"
 
-#: bin/chezdav.c:122
+#: bin/chezdav.c:181
+msgid "Unix socket to listen on"
+msgstr "Unix-uttag att lyssna på"
+
+#: bin/chezdav.c:182
 msgid "Port to listen to"
 msgstr "Port att lyssna på"
 
-#: bin/chezdav.c:123
+#: bin/chezdav.c:183
 msgid "Listen on loopback only"
 msgstr "Lyssna endast på loopback"
 
-#: bin/chezdav.c:124
+#: bin/chezdav.c:184
 msgid "Listen on all interfaces"
 msgstr "Lyssna på alla gränssnitt"
 
-#: bin/chezdav.c:125
+#: bin/chezdav.c:185
 msgid "Path to export"
-msgstr "Sökväg att exportera"
+msgstr "Sökväg för export"
 
-#: bin/chezdav.c:126
+#: bin/chezdav.c:186
 msgid "Path to htdigest file"
 msgstr "Sökväg till htdigest-fil"
 
-#: bin/chezdav.c:127
+#: bin/chezdav.c:187
 msgid "DIGEST realm"
 msgstr "DIGEST-rike"
 
-#: bin/chezdav.c:128
+#: bin/chezdav.c:188
 msgid "Read-only access"
 msgstr "Skrivskyddad åtkomst"
 
-#: bin/chezdav.c:130
-msgid "Skip mDNS service announcement"
-msgstr "Hoppa över mDNS-tjänstmeddelande"
+#: bin/chezdav.c:189
+msgid "Refuse uploads over SIZE bytes (0 for no limit)"
+msgstr "Vägra sändningar över STORLEK byte (0 för ingen gräns)"
 
-#: bin/chezdav.c:142
+#: bin/chezdav.c:189
+msgid "SIZE"
+msgstr "STORLEK"
+
+#: bin/chezdav.c:190
+msgid ""
+"Serve HTTPS, with the TLS certificate in CERT (which must include the "
+"private key, unless --tls-key is given)"
+msgstr ""
+"Servera HTTPS med TLS-certifikatet i CERT (vilket måste inkludera den "
+"privata nyckeln, om inte --tls-key anges)"
+
+#: bin/chezdav.c:190
+msgid "CERT"
+msgstr "CERT"
+
+#: bin/chezdav.c:191
+msgid "Path to the TLS private key, when it is not in the certificate file"
+msgstr ""
+"Sökvägen till den privata TLS-nyckeln, när den inte är i certifikatfilen"
+
+#: bin/chezdav.c:191
+msgid "KEY"
+msgstr "NYCKEL"
+
+#: bin/chezdav.c:193
+msgid "Skip mDNS service announcement"
+msgstr "Hoppa över mDNS-tjänsteannonsering"
+
+#: bin/chezdav.c:205
 msgid "- simple WebDAV server"
 msgstr "- enkel WebDAV-server"
 
-#: bin/chezdav.c:143
+#: bin/chezdav.c:206
 #, c-format
 msgid "Report bugs to <%s>"
 msgstr "Rapportera fel till <%s>"
 
-#: bin/chezdav.c:150
+#: bin/chezdav.c:212
 #, c-format
 msgid "Option parsing failed: %s\n"
 msgstr "Tolkande av flaggor misslyckades: %s\n"
 
-#: bin/chezdav.c:154
+#: bin/chezdav.c:219
 #, c-format
 msgid "Unsupported extra arguments: %s ...\n"
-msgstr "Extra argument som ej stöds: %s …\n"
+msgstr "Extra argument som inte stöds: %s …\n"
 
-#: bin/chezdav.c:163
+#: bin/chezdav.c:228
+msgid "--socket and --local are mutually exclusive\n"
+msgstr "--socket och --local är ömsesidigt uteslutande\n"
+
+#: bin/chezdav.c:230
+msgid "--socket and --public are mutually exclusive\n"
+msgstr "--socket och --public är ömsesidigt uteslutande\n"
+
+#: bin/chezdav.c:232
+msgid "--socket and --port are mutually exclusive\n"
+msgstr "--socket och --port är ömsesidigt uteslutande\n"
+
+#: bin/chezdav.c:234
 msgid "--local and --public are mutually exclusive\n"
 msgstr "--local och --public är ömsesidigt uteslutande\n"
 
-#: bin/chezdav.c:189
+#: bin/chezdav.c:237
+msgid "--max-upload must not be negative\n"
+msgstr "--max-upload får inte vara negativt\n"
+
+#: bin/chezdav.c:240
+msgid "--tls-key requires --tls-cert\n"
+msgstr "--tls-key kräver --tls-cert\n"
+
+#: bin/chezdav.c:280
+#, c-format
+msgid "Failed to load the certificate: %s\n"
+msgstr "Misslyckades med att läsa in certifikatet: %s\n"
+
+#: bin/chezdav.c:308
 #, c-format
 msgid "Failed to open htdigest: %s\n"
 msgstr "Misslyckades med att öppna htdigest: %s\n"
 
-#: bin/chezdav.c:204
+#: bin/chezdav.c:322
 #, c-format
 msgid "mDNS failed: %s\n"
 msgstr "mDNS misslyckades: %s\n"
 
-#: bin/chezdav.c:215
-msgid "Internal error, should not happen\n"
-msgstr "Internt fel, bör inte inträffa\n"
-
-#: bin/chezdav.c:218
+#: bin/chezdav.c:345
 #, c-format
 msgid "Listen failed: %s\n"
 msgstr "Misslyckades med att lyssna: %s\n"
+
+#~ msgid "Internal error, should not happen\n"
+#~ msgstr "Internt fel, bör inte inträffa\n"
